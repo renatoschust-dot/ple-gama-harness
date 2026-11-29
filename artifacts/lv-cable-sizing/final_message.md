@@ -1,0 +1,11 @@
+The complete low-voltage conductor, raceway, and duct-bank deliverable package for **Project P-4210 — Building 4210, Consolidated Support Facility** is verified and packaged at `/filesystem/electrical__lv_cable_sizing__blind/output/submission.zip` (44,112 bytes, also mirrored at `/filesystem/output/submission.zip` and `/filesystem/filesystem/electrical__lv_cable_sizing__blind/output/submission.zip`).
+
+### Final Package Summary (`submission.zip`, 5 Top-Level Files)
+
+- **`wire_schedule.csv`**: 32 circuits (`B-01`–`B-18`, `F-01`–`F-13`, `SE-1`), exact 27-column schema, verified against DXF lengths, Cascadia Wire 2026-1 heat-balance/Neher-McGrath ampacities, termination ratings, cumulative voltage-drop limits from `T-1` secondary lugs (`transformer_reset = false`), NFPA 70 Table 250.122 / 250.122(B) EGC sizing, and conduit fill/jam-ratio/reference trade sizes.
+- **`E-621_wire_schedule.dxf`**: Contract sheet carrying title block (`PROJECT P-4210`, `SHEET E-621`), all 32 schedule rows as `TEXT` entities in exact CSV column order matching `wire_schedule.csv`, abbreviation legend, and design notes.
+- **`calc_book.xlsx`**: Three computed-value-only sheets (`front_sheet`, `duct_assignment`, `cost_ledger`) reconciling exact parameters, duct assignments, and cost totals.
+- **`design_basis.md`**: Fenced JSON summary block plus full engineering narrative covering codes of record (`UFC 1-200-01` Change 4, `IBC 2024`, `NFPA 70 2023`, `UFC 3-501-01`, `UFC 3-520-01`, `NSA-WR EDS-26 Rev 4`), supersession resolutions, environmental derivations, voltage-drop allocation, DB-1/DB-2 thermal isolation (`31.09 K` max mutual heating at `D6`), CT-R1 tray fill (`12.206 in <= 16.200 in`), size standardisation (`4` distinct large sizes / `5` size-material SKUs `<= 5`), and cost ledger.
+- **`constraint_register.xlsx`**: 103 single-document, single-clause rows tracing every applied hard and soft requirement and explicitly marking superseded/non-BOD documents as non-governing.
+
+**Installed Package Total:** **$150,989.25** (**$97,207.38** material + **$53,781.87** labour), reflecting the **6% campus quantity break** on **40,888 ft** of total conductor (`30,251 ft` phase + `10,637 ft` copper EGC).

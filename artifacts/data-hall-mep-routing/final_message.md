@@ -1,0 +1,19 @@
+All three deliverables have been produced and verified:
+
+### Deliverables
+- **`output/solution.py`** — Self-contained, deterministic Python script using `ifcopenshell==0.8.4` and `numpy` only (no PNG reading, ~5 s runtime). Rebuilds Data Hall 1 (`hall_seed000_d000`, `27000 × 21000 mm`, `Z = -900..+3600 mm`) from literals reconciled off all seven drawing sheets (`A-101`, `A-301`, `A-601`, `A-602`, `M-101`, `E-101`, `F-101`) and writes an IFC4 model to `sys.argv[1]` (default `output/model.ifc`).
+- **`output/model.ifc`** — Validated IFC4 model (millimetre project units, placement translations in metres, 2D profile points only, `Pset_DCM_*` property sets, 270 tessellated physical elements):
+  - **Coordination background**: 128 racks (`IfcFurniture`/`USERDEFINED`/`"Rack"`, 119 `C1` + 9 `N1` across Rows A–F with facing rotations about footprint centres), 6 structural columns (`IfcColumn`, `600 × 600 × 4500 mm`), 22 CRAHs (`IfcUnitaryEquipment`/`AIRHANDLER`: 4 perimeter + 18 in-row), 6 PDUs (`IfcElectricDistributionBoard`/`USERDEFINED`/`"PDU"`, `762 × 813 × 1956 mm`), raised access floor (`IfcCovering`/`FLOORING`, `35 mm` thick at `Z = -35..0 mm` with exact 2D column voids), cold aisle containment `CAC-BC` & `CAC-DE` (4 roof panels `Z = 2000..2055.5 mm` + 8 end doors `60 × 1400 × 2055.5 mm`), and 79 sprinklers (`IfcFireSuppressionTerminal`/`SPRINKLER`: 63 ceiling heads at `+3346 mm` with `SP-CEIL-51` and `SP-CEIL-54` relocated outside the `1500 mm` column keep-out per `F-101` Detail 2, plus 16 sub-containment heads at `+1890 mm`).
+  - **Coordinated MEP routes** (shared West-wall entry at `(0, 9900) mm`, spine at `X = 1800 mm`, paired hot-aisle corridors at `Y = 4500, 9900, 15300 mm`, plus South perimeter CHW header at `Y = 1400 mm`; all segments axis-aligned and face-abutting with 0 mm overlap):
+    - **Telecom cable tray** (`683 × 127 mm`, `IfcCableCarrierSegment`/`CABLETRAYSEGMENT`): overhead tier `Z = +2740..+2867 mm`, 5 segments, **58.22 m**.
+    - **Power busway** (`128 × 147 mm`, `IfcCableSegment`/`BUSBARSEGMENT`): under-floor tier `Z = -300..-153 mm`, 5 segments, **58.77 m**.
+    - **Chilled-water pipe** (`DN100`, bare OD `114.3 mm` + `25.4 mm` insulation = `165.1 mm` insulated OD, `IfcPipeSegment`/`RIGIDSEGMENT`): under-floor tier `Z = -700..-534.9 mm`, 6 segments, **84.55 m**.
+    - **Total routed length**: **201.54 m** (`58.22 m` overhead, `143.32 m` under-floor, `0.00 m` in the `0..2600 mm` clear-height band).
+- **`output/reconciliation.json`** — Structured log of all 14 numeric clearance, dimension, elevation, spacing, and code requirements extracted from the seven sheets and their verified achieved values.
+
+### Verification Results
+- **Schema (`ifcopenshell.validate(..., express_rules=True)`)**: `0` issues.
+- **Model extent**: `[0, 0, -900]` to `[27000, 21000, 3600]` mm; `270 / 270` distinct element centres.
+- **3D clash check (full 270-solid set via `ifcopenshell.geom.tree`)**: `0` clashes at `2.0 mm` (and `0` clashes at `0.5 mm`).
+- **Connectivity & coverage**: `1` connected component per service; `0.00 mm` 2D entry distance at `(0, 9900)`; all 6 rows served `83.9%–100.0%` by strict X-projection (`95.2%–100.0%` within `2500 mm`) across all three services; all 22 CRAHs within `1481.0 mm` (2D) / `2133.0 mm` (3D) of CHW (`<= 2500 mm`).
+- **Code compliance**: min overhead headroom `2740 mm` (`>= 2600 mm`), min vertical clearance below ceiling sprinklers `479.0 mm` (`>= 460 mm` and outside `450 mm` NFPA 13 obstruction zone), max overhead width `683 mm` (`<= 1200 mm`), 16 sub-containment heads below containment roofs, tray–busway vertical separation `2893.0 mm` (`>= 300 mm`), and `0` CHW violations in the `1800 mm` dedicated space above PDUs (`min XY = 917.5 mm`, under-floor).

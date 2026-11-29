@@ -1,0 +1,11 @@
+The complete method package has been written and packaged into `/filesystem/field_eng__constructability_4d__blind/output/submission.zip` (and mirrored to `/filesystem/output/submission.zip` and `/filesystem/submission.zip`).
+
+### Package Summary
+- **`construction_sequence.csv`** (294 activities / 42 zone-lifts): completes on **day 199** (≤ 250-day contract deadline, TWP-09 Rev C cl. 3.3); peak crane **9.47 hr/day** (≤ 10.0), peak gangs **7** (≤ 8), peak shoring stock **3583.0 sf** (**3591.1 sf** conservatively with strike-day overlap, ≤ 3600.0), peak scaffold face **115.83 ft** (≤ 120.0), peak laydown **16 units** (≤ 16), peak stair cores shored **1** (≤ 1). Total package price: **39,363.0 units** (mean **937.2 units/zone-lift**).
+- **`temporary_works.json`**: `SP-16` primary shoring (3.5 ft grid on occupied L2 bands A–C and crane-bucket bands E–G; 4.0 ft grid on unoccupied pump zones); early striking with `RS-16` reshoring at 8.0 ft centres until day 28; `SF-3` (3 planks/bay) for light/medium duty and `SF-5` (5 planks/bay) for heavy duty with `hook_on_ladder` access, rest platforms on L3/L4, 42 in guardrails, 12 in front gap, 6.5 ft horizontal-member ties, and mudsill bearing ≤ 1508 psf; single tower crane at `CP-C` under Option (3) Table A (10.0 ft min approach, 120.0 ft demarcated radius).
+- **`stability_check.csv`**: 42 zone-lifts, all `pass` (28 `adjacent_diaphragm`, 14 `XB-1` `temporary_bracing`).
+- **`occupancy_report.csv`**: 42 zone-lifts matching `construction_sequence.csv` exactly.
+- **`constraint_register.csv`**: 101 verified requirements across in-force `TWP-09` (Rev C) and the five adopted `29 CFR 1926` parts (zero superseded or out-of-scope citations).
+- **`method_note.md`**: 1,160-word engineering method note with governing-document resolution, striking/reshoring method, governing zone constraints, margins, and LivingBIM CC BY 4.0 attribution.
+
+Independent verification of `output/submission.zip` against the pristine corpus passed with **0 errors and 0 warnings**.

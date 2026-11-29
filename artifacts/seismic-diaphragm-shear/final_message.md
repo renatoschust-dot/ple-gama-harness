@@ -1,0 +1,9 @@
+All deliverables are verified on disk:
+
+- `/filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip` (49,084 bytes; mirrored at `/filesystem/output/submission.zip` and `/filesystem/filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip`)
+- `/filesystem/task.md` (and `/filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/task.md`)
+
+**Key design results (LRFD, `DAP-2` Rev 1 envelope of flexible, rigid, and semi-rigid models on as-built scan geometry):**
+- **SFRS**: `intermediate_precast` ($R = 4$, $C_d = 4$, $\Omega_{0,\text{collector}} = 2.0$ flexible diaphragm, permitted up to $h_n = 40\text{ ft}$ in SDC D per ASCE/SEI 7-22 Table 12.2-1 Row A.6 & Footnote b); Risk Category III ($I_e = 1.25$), Site Class D ($S_{DS} = 0.44$, $S_{D1} = 0.24$, SDC D), $C_s = 0.1375$, $W = 2,270.50\text{ kips}$, $V = 312.19\text{ kips}$ (Phase 1 base).
+- **Diaphragm & walls**: `Z1, Z4 = P5`; `Z2, Z5, Z6, Z8, Z9, Z10, Z12 = P4`; `Z3, Z11 = P3`; `Z7 = P2` (max zone shear DCR = 0.937 across all 24 load cases; max semi-rigid amplified deflection $3.456\text{ in}$ in `S12` / $3.812\text{ in}$ across all 24 cases $\le 4.00\text{ in}$); all 20 chord/collector/drag-strut/opening lines populated (`C2` on `CH-S`, `CH-N`, `DR-W1`, `DR-W2`; `C1` on remaining 16 lines); `JC0` isolated panel piers, `BA2` base tie-downs (max DCR = 0.823), `WA1 @ 8.0 ft` wall anchors ($F_p = 858.04\text{ plf}$, parapet transfer $316.07\text{ plf}$, $6.864 \le 7.050\text{ kips}$), and `30 ft × 30 ft` subdiaphragms.
+- **Installed lateral-scope cost**: **$331,025.36** vs **$395,000.00** capital cap ($63,974.64 under cap), with 62 authoritative requirements registered in `constraint_register.xlsx` and zero superseded citations.

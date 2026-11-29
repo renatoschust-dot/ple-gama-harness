@@ -1,0 +1,7 @@
+The complete deliverable package is written and verified at `/filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip` (and mirrored at `/filesystem/output/submission.zip` and `/filesystem/filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip`), along with `/filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/design_basis.md`.
+
+### Final Verified Package Summary
+- **`CT_SCHEDULE_{CUP,ANNEX,LAB}.dxf`**: `4 × CTX-0600-S` (CUP, 1,800 gpm, CWSMIN 65.5 °F / CWSOFFSET 11.5 °F, COC 4.14), `4 × CTX-0600-S` (ANNEX, 1,800 gpm, CWSMIN 79.5 °F / CWSOFFSET 11.4 °F, COC 4.00), `3 × CTX-0900-H` (LAB, 2,025 gpm, CWSMIN 57.5 °F / CWSOFFSET 8.7 °F, COC 3.87); all `SS-304`, `DE-2` (0.002 %), 20 hp 6-pole TEFC 91.7 % premium motors, `SATURATED-EXIT`, `BASINHEATER NO`, `BLOWDOWNCTRL YES`, `EQUALIZING YES`, `BASINCLR 4.0`.
+- **`CT_CALC_{CUP,ANNEX,LAB}.xlsx`**: All 5 sheets with pure computed numbers (180 `OffDesign` scenario bins summing to 8,760.0 hr/yr), yielding 26-year federal LCC net savings of **$245,873.30** (CUP), **$261,843.60** (ANNEX), and **$295,482.10** (LAB).
+- **`constraint_register.csv`**: 116 atomic rows covering all adopted project requirements with zero superseded/cancelled authority citations.
+- **`design_basis.md`**: Governing constraints (`CUP: electrical capacity (0.0245)`, `ANNEX: water allocation (0.0010)`, `LAB: electrical capacity (0.0114)`), all three conflict resolutions, weather basis, and evaporation formulation declaration.
